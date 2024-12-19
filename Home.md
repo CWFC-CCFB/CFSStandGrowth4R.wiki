@@ -27,7 +27,7 @@ which is a tree-level model.
 
 # How to use it
 
-## Query fields
+## Query Fields
 
 The SGGetMetaModelQueryFields function provides an overview of the different fields and their values. For instance, the call to the function
 
@@ -83,7 +83,7 @@ The meta-models can be selected through the SGSelectMetaModels function. The arg
 listMetaModels <- SGSelectMetaModels(stratumGroup = "MS22", outputType = "AliveVolume")
 ~~~
 
-The listMetaModels object is an instance of data.frame, with the meta-data of the meta-models that matches the query. The query fields listed in the section  Each column of the 
+The listMetaModels object is an instance of data.frame, with the meta-data of the meta-models that matches the query. The fields listed in the [Query Fields](https://github.com/CWFC-CCFB/CFSStandGrowth4R/wiki#query-fields) section define the column of the data.frame object.
 
 We can further refine the query by selecting the models that are located in the bioclimatic subdomains 6OUEST and 6EST as follows:
 
