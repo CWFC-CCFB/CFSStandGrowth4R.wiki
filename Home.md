@@ -141,7 +141,7 @@ produces a data.frame object with the predictions from age 1 to age 150. The dat
 
 * AgeYr: The age.
 * Pred: The meta-model prediction. In this case, it is the merchantable volume per hectare (m3/ha).
-* Variance: The variance of the mean predicted values. This variance is used to produce the confidence interval as shown in the Meta-Model Goodness of Fit section.
+* Variance: The variance of the mean predicted values. This variance is used to produce the confidence interval as shown in the [Meta-Model Goodness of Fit](https://github.com/CWFC-CCFB/CFSStandGrowth4R/wiki#meta-model-goodness-of-fit) section.
 
 
 
