@@ -27,7 +27,7 @@ which is a tree-level model.
 
 # How to use it
 
-## Example of code
+## Query fields
 
 The SGGetMetaModelQueryFields function provides an overview of the different fields and their values. For instance, the call to the function
 
@@ -65,18 +65,6 @@ The field column contains the different fields that can be used to query the rep
 * fitModel: The formulation of the meta-model (e.g., ChapmanRichards)
 * stratumGroup: A subdivision of the geodomain that refers to a group of strata with similar vegetation dynamics (e.g., STR_MJ11_1 refers to all the stands with ecotype MJ11 in bioclimatic domain 1).
 
-The meta-models can be selected through the SGSelectMetaModels function. The arguments of the function are the aforementioned fields. Their values can be specified as simple values or vectors. For instance, the code below provides the list of meta-models for ecological type MS22 (balsam fir-white birch on mesic sites) with the volume of living trees as response variable.
-
-~~~R
-listMetaModels <- SGSelectMetaModels(stratumGroup = "MS22", outputType = "AliveVolume")
-~~~
-
-We can further refine the query by selecting the models that are located in the bioclimatic subdomains 6OUEST and 6EST as follows:
-
-~~~R
-listMetaModels <- SGSelectMetaModels(stratumGroup = "MS22", outputType = "AliveVolume", geoDomain = c("6OUEST", "6EST"))
-~~~
-
 Combinations of attributes can be extracted through the SGGetMetaModelFieldCombinations function:
 
 ~~~R
@@ -86,6 +74,25 @@ result <- SGGetMetaModelFieldCombinations(c("geoDomain", "growthModel"))
 The result data.frame instance contains three columns, the first two containing the combinations of geoDomain 
 and growthModel values. The last column provides the count of meta models for each combination. 
 It is possible to include more fields in the vector argument of the function.
+
+## Selecting meta-models
+
+The meta-models can be selected through the SGSelectMetaModels function. The arguments of the function are the aforementioned fields. Their values can be specified as simple values or vectors. For instance, the code below provides the list of meta-models for ecological type MS22 (balsam fir-white birch on mesic sites) with the volume of living trees as response variable.
+
+~~~R
+listMetaModels <- SGSelectMetaModels(stratumGroup = "MS22", outputType = "AliveVolume")
+~~~
+
+The listMetaModels object is an instance of data.frame, with the meta-data of the meta-models that matches the query. The query fields listed in the section  Each column of the 
+
+We can further refine the query by selecting the models that are located in the bioclimatic subdomains 6OUEST and 6EST as follows:
+
+~~~R
+listMetaModels <- SGSelectMetaModels(stratumGroup = "MS22", outputType = "AliveVolume", geoDomain = c("6OUEST", "6EST"))
+~~~
+
+
+
 
 ## Meta-model unique id 
 
