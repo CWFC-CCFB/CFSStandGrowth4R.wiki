@@ -139,7 +139,9 @@ predMS22 <- SGPredict("QC_6EST_MS22_NoChange_AliveVolume_AllSpecies_PET4_Artemis
 
 produces a data.frame object with the predictions from age 1 to age 150. The data.frame object contains three columns:
 
-
+* AgeYr: The age.
+* Pred: The meta-model prediction. In this case, it is the merchantable volume per hectare (m3/ha).
+* Variance: The variance of the mean predicted values. This variance is used to produce the confidence interval as shown in the Meta-Model Goodness of Fit section.
 
 
 
