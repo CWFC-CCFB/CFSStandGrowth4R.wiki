@@ -125,12 +125,21 @@ SGGOFGraph("QC_6EST_MS22_NoChange_AliveVolume_AllSpecies_PET4_Artemis2009", text
 
 produces this graph:
 
+<img src="https://github.com/user-attachments/assets/e8e6651f-e1cd-44c6-87c9-cbe59e9ac6e0" width="600">
+
+where the dashed lines and the light gray shaded areas represent the simulations of the complex model and their prediction intervals, respectively, and the solid line and the dark gray shaded area represent the meta-model predictions and their confidence intervals.
+
+## Getting Predictions from a Meta-Model
+
+The SGPredict function makes it possible to retrieve the predictions from the meta-model. For instance, this call to the function
+
+~~~R
+predMS22 <- SGPredict("QC_6EST_MS22_NoChange_AliveVolume_AllSpecies_PET4_Artemis2009", 1, 150)
+~~~
+
+produces a data.frame object with the predictions from age 1 to age 150. The data.frame object contains three columns:
 
 
 
-predMS22 <- SGPredict("QC_4OUEST_MS22_NoChange_AliveVolume_AllSpecies", 1, 150)
-
-The SGPredict function provides predictions from particular meta-models as in
-the following example:
 
 
