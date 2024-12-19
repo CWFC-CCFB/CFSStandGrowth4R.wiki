@@ -1,4 +1,4 @@
-# The CFSStandGrowth4R package
+# The CFSStandGrowth4R Package
 
 The CFSStandGrowth4R package gives access to the CFSStandGrowth Web API, which
 is a repository of meta-models. Meta-models are simpler models fitted to the
@@ -25,7 +25,7 @@ At the moment, the CFSStandGrowth repository contains meta-models only for the p
 the maritime provinces will be integrated in 2025. Most of these meta-models were fitted using the Artemis model (version 2009), 
 which is a tree-level model.  
 
-# How to use it
+# How to Use it
 
 ## Query Fields
 
@@ -75,7 +75,7 @@ The result data.frame instance contains three columns, the first two containing 
 and growthModel values. The last column provides the count of meta models for each combination. 
 It is possible to include more fields in the vector argument of the function.
 
-## Selecting meta-models
+## Selecting Meta-Models
 
 The meta-models can be selected through the SGSelectMetaModels function. The arguments of the function are the aforementioned fields. Their values can be specified as simple values or vectors. For instance, the code below provides the list of meta-models for ecological type MS22 (balsam fir-white birch on mesic sites) with the volume of living trees as response variable.
 
@@ -91,12 +91,9 @@ We can further refine the query by selecting the models that are located in the 
 listMetaModels <- SGSelectMetaModels(stratumGroup = "MS22", outputType = "AliveVolume", geoDomain = c("6OUEST", "6EST"))
 ~~~
 
+## Meta-Model Unique ID 
 
-
-
-## Meta-model unique id 
-
-Each meta-model is attributed a unique id (mmid) which is a character string containing the following information:
+Each meta-model is attributed a unique id (mmid) which is a character string containing the following information (see the [Query Fields](https://github.com/CWFC-CCFB/CFSStandGrowth4R/wiki#query-fields) section for further details):
 
 * The georegion
 * The geodomain
@@ -117,14 +114,13 @@ For instance, the following mmid "QC_6EST_MS22-BP_NoChange_AliveVolume_Broadleav
 * The data source of the original simulation is the fourth campaign of Quebec provincial inventory (PET4)
 * The complex model that was used to run the simulation is Artemis2009 
 
-## Meta-model goodness of fit
+## Meta-Model Goodness of Fit
 
 The goodness of fit of a particular meta-model can be visualized using the SGGOFGraph 
 function. For instance, calling this function as follows:
 
-
 ~~~R
-SGGOFGraph("QC_6EST_MS22_NoChange_AliveVolume_AllSpecies_PET4_Artemis2009")
+SGGOFGraph("QC_6EST_MS22_NoChange_AliveVolume_AllSpecies_PET4_Artemis2009", textsize = 16, title = "MS22 in 6EST Quebec")
 ~~~
 
 produces this graph:
