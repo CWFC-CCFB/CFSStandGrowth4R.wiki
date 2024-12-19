@@ -1,29 +1,80 @@
-Welcome to the CFSStandGrowth4R wiki!
+# The CFSStandGrowth4R package
 
+The CFSStandGrowth4R package gives access to the CFSStandGrowth Web API, which
+is a repository of meta-models. Meta-models are simpler models fitted to the
+predictions of more complex tree- or stand-level models. These meta-models apply 
+at the landscape level. The method for fitting these meta-models
+is described in [Fortin et al. (2022)](https://doi.org/10.1139/cjfr-2022-0002).
 
-## How to use it
+More precisely, the CFSStandGrowth4R package makes it possible to 
+- query the repository of meta-models 
+- obtain predictions from a particular meta-model
 
-The package can be installed using the remotes package:
+# Installation
+
+The package can be installed through the remotes package. Make sure, the remotes
+package has been installed and run the following lines:
 
 ~~~R
-library(remotes)
-install_github("CWFC-CCFB/CFSStandGrowth4R")
+remotes::install_github("CWFC-CCFB/CFSStandGrowth4R")
 ~~~
+
+# Coverage
+
+At the moment, the CFSStandGrowth repository contains meta-models only for the province of Québec. Meta-models for
+the maritime provinces will be integrated in 2025. Most of these meta-models were fitted using the Artemis model (version 2009), 
+which is a tree-level model.  
+
+# How to use it
 
 ## Example of code
 
-The code below provides the list of meta-models for the ecological type "MS22" (balsam fir-white birch on mesic sites) whose response variable is the all-species volume of living trees.
+The SGGetMetaModelQueryFields function provides an overview of the different fields and their values. For instance, the call to the function
 
 ~~~R
-library("CFSStandGrowth4R")
+SGGetMetaModelQueryField()
+~~~
 
-fields <- SGGetMetaModelQueryFields()
-print(fields)
+yields the following output:
 
-query <- SGQuery(SGContains("stratumGroup", "MS22"), SGAnd(), SGContains("outputType", "AllSpecies"))
+~~~
+                 field                                                                                                   values
+1                 mmid                                                                                                      ...
+2            geoDomain 1, 2EST, 2OUEST, 3EST, 3OUEST, 4EST, 4OUEST, 5EST, 5OUEST, 6EST, 6OUEST, USGCTile184, USGCTile221, U ...
+3           dataSource                                                                                          PET4, PET3, PSP
+4       nbRealizations                                                                                                   500, 0
+5  climateChangeOption                                                                                                 NoChange
+6          growthModel                                                                                  Artemis2009, Natura2014
+7            timeStamp 2024-06-10T20:08:47.000+00:00, 2024-08-06T20:36:30.000+00:00, 2024-08-06T20:39:22.000+00:00, 2024-06 ...
+8           outputType AliveVolume_AllSpecies, AliveVolume_Broadleaved, AliveVolume_Coniferous, AliveStemDensity_AllSpecies ...
+9             fitModel ChapmanRichardsDerivative, ChapmanRichards, ChapmanRichardsWithRandomEffect, ChapmanRichardsDerivati ...
+10        stratumGroup STR_MJ11_1, STR_FE22_2EST, STR_MJ11_2EST, STR_MJ12_2EST, STR_MJ14_2EST, STR_MJ22_2EST, STR_MJ24_2EST ...
+~~~
 
-listMetaModels <- SGFilterMetaModels(query)
-print(listMetaModels$mmid)
+The field column contains the different fields that can be used to query the repository. More precisely,
+
+* mmid: a unique identifier for the meta-models.
+* geoRegion: The province or territory (e.g., QC for Quebec).
+* geoDomain: A subdivision of the province or territory (e.g., a ecological region or a bioclimatic domain).
+* dataSource: A code referring to the inventory data used to run the simulation with the complex model (e.g., PET4 is the fourth campaign of Quebec provincial forest inventory).
+* nbRealizations: The number of realizations for the simulation with the complex model. In case of deterministic model, this value is set to 0.
+* climateChangeOption: A climate scenario (e.g., RCP4.5).
+* growthModel: The complex model used to run the simulation (e.g., Artemis2009).
+* timeStamp: The date at which the meta-model was fitted.
+* outputType: The nature of the response variable of the meta-model (e.g., AliveVolume_AllSpecies)
+* fitModel: The formulation of the meta-model (e.g., ChapmanRichards)
+* stratumGroup: A subdivision of the geodomain that refers to a group of strata with similar vegetation dynamics (e.g., STR_MJ11_1 refers to all the stands with ecotype MJ11 in bioclimatic domain 1).
+
+The meta-models can be selected through the SGSelectMetaModels function. The arguments of the function are the aforementioned fields. Their values can be specified as simple values or vectors. For instance, the code below provides the list of meta-models for ecological type MS22 (balsam fir-white birch on mesic sites) with the volume of living trees as response variable.
+
+~~~R
+listMetaModels <- SGSelectMetaModels(stratumGroup = "MS22", outputType = "AliveVolume")
+~~~
+
+We can further refine the query by selecting the models that are located in the bioclimatic subdomains 6OUEST and 6EST as follows:
+
+~~~R
+listMetaModels <- SGSelectMetaModels(stratumGroup = "MS22", outputType = "AliveVolume", geoDomain = c("6OUEST", "6EST"))
 ~~~
 
 Combinations of attributes can be extracted through the SGGetMetaModelFieldCombinations function:
@@ -36,30 +87,47 @@ The result data.frame instance contains three columns, the first two containing 
 and growthModel values. The last column provides the count of meta models for each combination. 
 It is possible to include more fields in the vector argument of the function.
 
-Each meta-model is attributed an id (mmid) which is a character string containing the following information:
+## Meta-model unique id 
 
-- The province
-- The area within the province
-- The potential vegetation type
-- The climate scenario
-- The response variable
-- The species
+Each meta-model is attributed a unique id (mmid) which is a character string containing the following information:
 
-For instance, the following mmid "QC_4OUEST_MS22_NoChange_AliveVolume_AllSpecies" contains this information:
-- The province of Quebec (QC)
-- The area within the province is the bioclimatic subdomain 4OUEST
-- The balsam fir-white birch potential ecological type (MS22)
-- The climate scenario (NO_CHANGE)
-- The response variable is the volume of living trees (AliveVolume)
-- The meta-model was fitted on the all-species volume (AllSpecies)
+* The georegion
+* The geodomain
+* The stratum group
+* The climate change scenario
+* The response variable
+* The species group
+* The data source
+* The name of the complex model
 
+For instance, the following mmid "QC_6EST_MS22-BP_NoChange_AliveVolume_Broadleaved_PET4_Artemis2009" contains this information:
+* The georegion is the province of Quebec (QC)
+* The geodomain is the bioclimatic subdomain 6EST
+* The stratum group is the MS22 ecotype (balsam fir-white birch) with dominant species BP (white birch)
+* The climate change scenario is set to no change (NoChange)
+* The response variable is the volume of living trees (AliveVolume)
+* The species group was the broadleaved species, meaning that the meta-model was fitted on all broadleaved species
+* The data source of the original simulation is the fourth campaign of Quebec provincial inventory (PET4)
+* The complex model that was used to run the simulation is Artemis2009 
+
+## Meta-model goodness of fit
 
 The goodness of fit of a particular meta-model can be visualized using the SGGOFGraph 
-function. The SGPredict function provides predictions from particular meta-models as in
-the following example:
+function. For instance, calling this function as follows:
+
 
 ~~~R
-SGGOFGraph("QC_4OUEST_MS22_NoChange_AliveVolume_AllSpecies")
-predMS22 <- SGPredict("QC_4OUEST_MS22_NoChange_AliveVolume_AllSpecies", 1, 150)
+SGGOFGraph("QC_6EST_MS22_NoChange_AliveVolume_AllSpecies_PET4_Artemis2009")
 ~~~
+
+produces this graph:
+
+
+
+
+predMS22 <- SGPredict("QC_4OUEST_MS22_NoChange_AliveVolume_AllSpecies", 1, 150)
+
+The SGPredict function provides predictions from particular meta-models as in
+the following example:
+
 
