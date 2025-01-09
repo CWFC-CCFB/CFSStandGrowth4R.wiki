@@ -32,7 +32,7 @@ which is a tree-level model.
 The SGGetMetaModelQueryFields function provides an overview of the different fields and their values. For instance, the call to the function
 
 ~~~R
-SGGetMetaModelQueryField()
+SGGetMetaModelQueryFields()
 ~~~
 
 yields the following output:
