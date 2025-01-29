@@ -10,7 +10,12 @@ In addition to the hierarchical classification, the meta-models were fitted to e
 
 ## Bioclimatic subdomains
 
-The geodomain variable in the repository corresponds to bioclimatic subdomains. From south to north, these subdomains are:
+The geodomain variable in the repository corresponds to bioclimatic subdomains, which are shown in 
+
+
+![Subdomains](https://github.com/user-attachments/assets/6b311b19-efca-4187-aaaa-5fd72408ce2f "Bioclimatic subdomains in the province of Quebec")
+
+. From south to north, these subdomains are:
 
 | Code | Bioclimatic Subdomain |
 | -----|-----------------------|
@@ -26,7 +31,8 @@ The geodomain variable in the repository corresponds to bioclimatic subdomains. 
 | 6EST | Eastern Black Spruce - Moss |
 | 6OUEST | Western Black Spruce - Moss |
 
-The bioclimatic subdomains are contained in a GeoDataBase freely available on the [donneesquebec](https://www.donneesquebec.ca/recherche/dataset/systeme-hierarchique-de-classification-ecologique-du-territoire/resource/b336d842-9f1d-4d0e-88c1-d771d8ade785) portal. The GeoDataBase comes as a compressed file. Once downloaded and extracted, the layer of bioclimatic subdomains is contained in the N4_SDOM_BIO table.
+The bioclimatic subdomains are contained in a GeoDataBase freely available on the [donneesquebec](https://www.donneesquebec.ca/recherche/dataset/systeme-hierarchique-de-classification-ecologique-du-territoire/resource/b336d842-9f1d-4d0e-88c1-d771d8ade785) portal. The GeoDataBase comes as a compressed file
+. Once downloaded and extracted, the layer of bioclimatic subdomains is contained in the N4_SDOM_BIO table.
 
 ## Stratification
 
