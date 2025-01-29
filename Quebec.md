@@ -10,13 +10,12 @@ In addition to the hierarchical classification, the meta-models were fitted to e
 
 ## Bioclimatic subdomains
 
-The geodomain variable in the repository corresponds to bioclimatic subdomains, which are shown in Figure 1.
+The geodomain variable in the repository corresponds to bioclimatic subdomain. The different bioclimatic subdomain of Quebec are shown in Figure 1. Their names (see Table 1) are based on the typical late successional vegetation on mesic sites. 
 
 <img src="https://github.com/user-attachments/assets/6b311b19-efca-4187-aaaa-5fd72408ce2f" width="600"><p>
 <em> Figure 1. Bioclimatic subdomains in the province of Quebec </em>
 
-From south to north, these subdomains are:
-
+<em> Table 1. Codes and names of Quebec's bioclimatic subdomains </em>
 | Code | Bioclimatic Subdomain |
 | -----|-----------------------|
 | 1 | Sugar maple - Hickory |
@@ -36,8 +35,9 @@ The bioclimatic subdomains are contained in a GeoDataBase freely available on th
 
 ## Stratification
 
-In Quebec, the meta-models are fitted to ecotypes. Ecotypes refer to stand-level forest dynamics and bear their names following the association typical of the late successional stage (e.g., sugar maple - basswood or black spruce - moss), which are called potential vegetations, plus a combination of soil characteristics and drainage. The potential vegetations are denoted by a three-character code:
+In Quebec, the meta-models are fitted to ecotypes. Ecotypes refer to stand-level forest dynamics and bear their names following the association typical of the late successional stage (e.g., sugar maple - basswood or black spruce - moss), which are called potential vegetations, plus a combination of soil characteristics and drainage. The potential vegetations are denoted by a three-character code (Table 2), while the soil characteristics and drainage are represented by a single-character code (Table 3).
 
+<em> Table 2. Potential vegetations in the province of Quebec </em>
 | Code | Potential Vegetation |
 | -----|-----------------------|
 | FC1 | Red Oak |
@@ -73,8 +73,7 @@ In Quebec, the meta-models are fitted to ecotypes. Ecotypes refer to stand-level
 | RS7 | Balsam Fir - Red Spruce (in maritime areas) |
 | RT1 | Eastern Hemlock |
 
-The soil characteristics and drainage are represented by a single-character code:
-
+<em> Table 3. Combinations of soil characteristics and drainage </em>
 | Code | Soil Characteristics and Drainage |
 | -----|-----------------------|
 | 0 | Very shallow soil (regardless of drainage) | 
@@ -88,6 +87,6 @@ The soil characteristics and drainage are represented by a single-character code
 | 8 | Mineral or organic soil with hydric drainage (Fens)
 | 9 | Organic soil with hydric drainage (Bogs) 
 
-The combination of the two yields a four-character code such as MS22, which means balsam fir - white birch on a site with medium soil texture and mesic to xeric drainage.
+Combining the two yields a four-character code such as MS22, which means balsam fir - white birch on a site with medium soil texture and mesic to xeric drainage.
 
 Quebec's commercial forest is wall-to-wall photo-interpreted and the ecotype is one of the attributes evaluated by photo-interpreter. The ecotype is available in Quebec's ecomap which can be downloaded from the [donneesquebec]( https://www.donneesquebec.ca/recherche/dataset/carte-ecoforestiere-avec-perturbations/resource/f7971e71-def1-4269-9536-d73517829d14) portal. For forested polygons, the ecotype can be found in the TYPE_ECO field of the attribute table.
