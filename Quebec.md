@@ -36,7 +36,7 @@ The bioclimatic subdomains are contained in a GeoDataBase freely available on th
 
 ## Stratification
 
-In Quebec, the meta-models are fitted to ecotypes. Ecotypes refer to stand-level forest dynamics and bear their names following the association typical of the late successional stage (e.g., sugar maple - basswood or black spruce - moss), which are called potential vegetations, plus a combination of soil texture and drainage. The potential vegetations are denoted by a three-character code:
+In Quebec, the meta-models are fitted to ecotypes. Ecotypes refer to stand-level forest dynamics and bear their names following the association typical of the late successional stage (e.g., sugar maple - basswood or black spruce - moss), which are called potential vegetations, plus a combination of soil characteristics and drainage. The potential vegetations are denoted by a three-character code:
 
 | Code | Potential Vegetation |
 | -----|-----------------------|
@@ -73,9 +73,21 @@ In Quebec, the meta-models are fitted to ecotypes. Ecotypes refer to stand-level
 | RS7 | Balsam Fir - Red Spruce (in maritime areas) |
 | RT1 | Eastern Hemlock |
 
+The soil characteristics and drainage are represented by a single-character code:
 
-The soil texture and drainage are represented by a single-character code:
+| Code | Soil Characteristics and Drainage |
+| -----|-----------------------|
+| 0 | Very shallow soil (regardless of drainage) | 
+| 1 | Coarse texture with mesic to xeric drainage |
+| 2 | Medium texture with mesic to xeric drainage |
+| 3 | Fine texture with mesic to xeric drainage |
+| 4 | Coarse texture with subhydric drainage |
+| 5 | Medium texture with subhydric drainage |
+| 6 | Fine texture with subhydric drainage |
+| 7 | Mineral soil with hydric drainage (Bogs) 
+| 8 | Mineral or organic soil with hydric drainage (Fens)
+| 9 | Organic soil with hydric drainage (Bogs) 
 
-The combination of the two yields a four-character code such as MS22, which means balsam fir - white birch on mesic drainage and average texture.
+The combination of the two yields a four-character code such as MS22, which means balsam fir - white birch on a site with medium soil texture and mesic to xeric drainage.
 
-Quebec's commercial forest is wall-to-wall photo-interpreted and the ecotype is one of the attributes evaluated by photo-interpreter. The ecotype is available in Quebec's ecomap which can be downloaded from the donneesquebec portal (click [here]( https://www.donneesquebec.ca/recherche/dataset/carte-ecoforestiere-avec-perturbations/resource/f7971e71-def1-4269-9536-d73517829d14)). For forested polygons, the ecotype can be found in the TYPE_ECO field of the attribute table.
+Quebec's commercial forest is wall-to-wall photo-interpreted and the ecotype is one of the attributes evaluated by photo-interpreter. The ecotype is available in Quebec's ecomap which can be downloaded from the [donneesquebec]( https://www.donneesquebec.ca/recherche/dataset/carte-ecoforestiere-avec-perturbations/resource/f7971e71-def1-4269-9536-d73517829d14) portal. For forested polygons, the ecotype can be found in the TYPE_ECO field of the attribute table.
