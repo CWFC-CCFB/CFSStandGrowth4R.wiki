@@ -1,6 +1,6 @@
-# Meta models in Quebec
+# Meta-models in Quebec
 
-The meta models in Quebec are strongly tied to the provincial hierarchical ecological classification, which recognizes the following levels:
+The meta-models in Quebec are strongly tied to the provincial hierarchical ecological classification, which recognizes the following levels:
 
 1. Vegetation zones (e.g., temperate, boreal).
 2. Bioclimatic domains, whose names refer to the late successional association on mesic sites at an average elevation (e.g. Sugar Maple - Basswood).
