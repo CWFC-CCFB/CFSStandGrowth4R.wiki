@@ -26,11 +26,47 @@ The geodomain variable in the repository corresponds to bioclimatic subdomains. 
 | 6EST | Eastern Black Spruce - Moss |
 | 6OUEST | Western Black Spruce - Moss |
 
-The bioclimatic subdomains are contained in a GeoDataBase freely available on the [donneesquebec](https://www.donneesquebec.ca/recherche/dataset/systeme-hierarchique-de-classification-ecologique-du-territoire/resource/b336d842-9f1d-4d0e-88c1-d771d8ade785) portal. The GeoDataBase comes as a compressed file. Once downloaded and extracted, the layer of bioclimatic subdomain is contained in the N4_SDOM_BIO table.
+The bioclimatic subdomains are contained in a GeoDataBase freely available on the [donneesquebec](https://www.donneesquebec.ca/recherche/dataset/systeme-hierarchique-de-classification-ecologique-du-territoire/resource/b336d842-9f1d-4d0e-88c1-d771d8ade785) portal. The GeoDataBase comes as a compressed file. Once downloaded and extracted, the layer of bioclimatic subdomains is contained in the N4_SDOM_BIO table.
 
 ## Stratification
 
-In Quebec, the meta-models are fitted to ecotypes. Ecotypes bear their names following the association typical of the late successional stage (e.g., sugar maple - basswood or black spruce - moss) and the combination of soil texture and drainage. The association are denoted by a three-character code:
+In Quebec, the meta-models are fitted to ecotypes. Ecotypes refer to stand-level forest dynamics and bear their names following the association typical of the late successional stage (e.g., sugar maple - basswood or black spruce - moss), which are called potential vegetations, plus a combination of soil texture and drainage. The potential vegetations are denoted by a three-character code:
+
+| Code | Potential Vegetation |
+| -----|-----------------------|
+| FC1 | Red Oak |
+| FE1 | Sugar maple - Hickory |
+| FE2 | Sugar maple - Basswood |
+| FE3 | Sugar maple - Yellow Birch |
+| FE4 | Sugar maple - Yellow Birch - American Beech |
+| FE5 | Sugar Maple - American Hophornbeam |
+| FE6 | Sugar Maple - Red Oak |
+| FO1 | American Elm - Black Ash |
+| ME1 | Black Spruce - Trembling Aspen |
+| MF1 | Black Ash - Balsam Fir |
+| MJ1 | Yellow Birch - Balsam Fir - Sugar Maple |
+| MJ2 | Yellow Birch - Balsam Fir |
+| MS1 | Balsam Fir - Yellow Birch |
+| MS2 | Balsam Fir - White Birch |
+| MS4 | Balsam Fir - White Birch (at high elevation) |
+| MS6 | Balsam Fir - Red Maple |
+| RB1 | White Spruce (from fallows) |
+| RB2 | White Spruce (in maritime areas) |
+| RB5 | White Spruce (induced by browsing) |
+| RC3 | Eastern White Cedar - Balsam Fir - Sphagnum |
+| RE1 | Black Spruce - Lichens |
+| RE2 | Black Spruce - Moss |
+| RE3 | Black Spruce - Sphagnum |
+| RE4 | Black Spruce - Moss (at high elevation) |
+| RP1 | White or Red Pine |
+| RS1 | Balsam Fir - Eastern White Cedar |
+| RS2 | Balsam Fir - Black Spruce |
+| RS3 | Balsam Fir - Black Spruce - Sphagnum |
+| RS4 | Balsam Fir - Black Spruce (at high elevation) |
+| RS5 | Balsam Fir - Red Spruce |
+| RS7 | Balsam Fir - Red Spruce (in maritime areas) |
+| RT1 | Eastern Hemlock |
+
 
 The soil texture and drainage are represented by a single-character code:
 
