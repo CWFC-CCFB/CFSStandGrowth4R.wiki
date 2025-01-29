@@ -10,12 +10,12 @@ In addition to the hierarchical classification, the meta-models were fitted to e
 
 ## Bioclimatic subdomains
 
-The geodomain variable in the repository corresponds to bioclimatic subdomains, which are shown in 
+The geodomain variable in the repository corresponds to bioclimatic subdomains, which are shown in Figure 1.
 
+<img src="https://github.com/user-attachments/assets/6b311b19-efca-4187-aaaa-5fd72408ce2f" width="600"><p>
+<em> Figure 1. Bioclimatic subdomains in the province of Quebec </em>
 
-![Subdomains](https://github.com/user-attachments/assets/6b311b19-efca-4187-aaaa-5fd72408ce2f "Bioclimatic subdomains in the province of Quebec")
-
-. From south to north, these subdomains are:
+From south to north, these subdomains are:
 
 | Code | Bioclimatic Subdomain |
 | -----|-----------------------|
