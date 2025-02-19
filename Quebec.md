@@ -90,3 +90,14 @@ In Quebec, the meta-models are fitted to ecotypes. Ecotypes refer to stand-level
 Combining the two yields a four-character code such as MS22, which means balsam fir - white birch on a site with medium soil texture and mesic to xeric drainage.
 
 Quebec's commercial forest is wall-to-wall photo-interpreted and the ecotype is one of the attributes evaluated by photo-interpreter. The ecotype is available in Quebec's ecomap which can be downloaded from the [donneesquebec]( https://www.donneesquebec.ca/recherche/dataset/carte-ecoforestiere-avec-perturbations/resource/f7971e71-def1-4269-9536-d73517829d14) portal. For forested polygons, the ecotype can be found in the TYPE_ECO field of the attribute table.
+
+# Best Fit Strategy
+
+The SGBestFit method implements the following algorithm:
+
+1. If there is no match within a particular subdomain, then the algorithm checks if a meta-model is available at the domain level.
+2. If there is no match at the domain level, then the algorithm checks if there is a meta-model available in the nearest subdomains of adjacent domains. For instance, if the georegion is 3EST, the algorithm checks for matching meta-models in 2EST and 4EST.
+3. If no match is found, then the algorithm checks if there is a meta-model available in the other subdomains of adjacent domains. For instance, if the georegion is 3EST, the algorithm checks for matching meta-models in 2OUEST and 4OUEST.
+4. If no match is found, then the algorithm checks if there is a meta-model available at the vegetation zone level.
+
+If no match is found, the function returns an empty dataset.
