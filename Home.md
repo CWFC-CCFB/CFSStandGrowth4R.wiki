@@ -169,3 +169,7 @@ produces a data.frame object with the predictions from age 1 to age 150. The dat
 Fortin, M. and J.-F. Lavoie. 2022. Reconciling individual-based forest growth models with landscape-level studies through a meta-modelling approach. Canadian Journal of Forest Research 52: 1140-1153. DOI: [10.1139/cjfr-2022-0002](https://doi.org/10.1139/cjfr-2022-0002).
 
 # Annex A: Complex Models 
+
+| Model | Approach | Level | Scope | Main references|
+| ------|----------|-------|-------|----------------|
+| Artemis2009 | Empirical - stochastic | Tree | Quebec's commercial forest | [Fortin and Langevin 2009](https://mffp.gouv.qc.ca/nos-publications/artemis-2009-modele-croissance-forets-quebec/); [Fortin and Langevin 2012](https://doi.org/10.1007/s13595-011-0112-0) |
