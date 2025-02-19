@@ -110,7 +110,7 @@ The SGBestFit function is another option for selecting meta-models. Depending on
 bestMetaModels <- SGFindBest("QC", "4EST", "Volume", "FE22")
 ~~~
 
-returns a data.frame object with the meta-models that best fit the arguments of the function. The arguments can also be vectors of the same length. The algorithm behind the best fit selection is dependent on the georegion. 
+returns a data.frame object with the meta-models that best fit the arguments of the function. The arguments can also be vectors of the same length. The algorithm behind the best fit selection depends on the georegion. An example can be found on the [Quebec web page](https://github.com/CWFC-CCFB/CFSStandGrowth4R/wiki/Quebec#best-fit-strategy).
 
 ## Meta-Model Unique ID 
 
