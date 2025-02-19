@@ -3,7 +3,8 @@
 The CFSStandGrowth4R package gives access to the CFSStandGrowth Web API, which
 is a repository of meta-models. Meta-models are simpler models fitted to the
 predictions of more complex tree- or stand-level models. These meta-models apply 
-at the landscape level. The method for fitting these meta-models
+at the landscape level. In other words, they represent the average trend of stands
+growing in the same conditions. The method for fitting these meta-models
 is described in [Fortin et al. (2022)](https://doi.org/10.1139/cjfr-2022-0002).
 
 More precisely, the CFSStandGrowth4R package makes it possible to 
@@ -40,15 +41,18 @@ yields the following output:
 ~~~
                  field                                                                                                   values
 1                 mmid                                                                                                      ...
-2            geoDomain 1, 2EST, 2OUEST, 3EST, 3OUEST, 4EST, 4OUEST, 5EST, 5OUEST, 6EST, 6OUEST, USGCTile184, USGCTile221, U ...
-3           dataSource                                                                                          PET4, PET3, PSP
-4       nbRealizations                                                                                                   500, 0
-5  climateChangeOption                                                                                                 NoChange
-6          growthModel                                                                                  Artemis2009, Natura2014
-7            timeStamp 2024-06-10T20:08:47.000+00:00, 2024-08-06T20:36:30.000+00:00, 2024-08-06T20:39:22.000+00:00, 2024-06 ...
-8           outputType AliveVolume_AllSpecies, AliveVolume_Broadleaved, AliveVolume_Coniferous, AliveStemDensity_AllSpecies ...
-9             fitModel ChapmanRichardsDerivative, ChapmanRichards, ChapmanRichardsWithRandomEffect, ChapmanRichardsDerivati ...
-10        stratumGroup STR_MJ11_1, STR_FE22_2EST, STR_MJ11_2EST, STR_MJ12_2EST, STR_MJ14_2EST, STR_MJ22_2EST, STR_MJ24_2EST ...
+2            geoRegion                                                                                                       QC
+3            geoDomain 1, 2, 2EST, 2OUEST, 3, 3EST, 3OUEST, 4, 4EST, 4OUEST, 5, 5EST, 5OUEST, 6, 6EST, 6OUEST, Boreal, Temp ...
+4           dataSource                                                                                          PET4, PET3, PSP
+5       nbRealizations                                                                                                   500, 0
+6  climateChangeOption                                                                                                 NoChange
+7          growthModel                                                                                  Artemis2009, Natura2014
+8              ecoType MJ11, FE21, MJ12, MJ14, MJ15, MJ22, MJ24, MJ25, MJ28, RS38, FE22, FE32, FE62, MJ20, MJ21, MS21, MS22 ...
+9            timeStamp 2025-01-28T13:00:19.000+00:00, 2024-06-10T20:08:47.000+00:00, 2024-08-06T20:36:30.000+00:00, 2024-08 ...
+10          outputType AliveAboveGroundBiomass_AllSpecies, AliveVolume_AllSpecies, AliveVolume_Broadleaved, AliveVolume_Con ...
+11            fitModel ChapmanRichardsDerivative, ChapmanRichards, ChapmanRichardsWithRandomEffect, ChapmanRichardsDerivati ...
+12        stratumGroup STR_MJ11_1, STR_FE21_2, STR_MJ11-PE_2, STR_MJ12-EO_2, STR_MJ12-PE_2, STR_MJ14_2, STR_MJ15_2, STR_MJ2 ...
+13      leadingSpecies                         None, PE, EO, ER, BP, ES, FT, SB, FI, TO, EN, PB, EP, PG, PT, EB, ML, BJ, RZ, PR
 ~~~
 
 The field column contains the different fields that can be used to query the repository. More precisely,
@@ -60,10 +64,12 @@ The field column contains the different fields that can be used to query the rep
 * nbRealizations: The number of realizations for the simulation with the complex model. In case of deterministic model, this value is set to 0.
 * climateChangeOption: A climate scenario (e.g., RCP4.5).
 * growthModel: The complex model used to run the simulation (e.g., Artemis2009).
+* ecoType: an ecological or forest type (e.g., MS22) 
 * timeStamp: The date at which the meta-model was fitted.
 * outputType: The nature of the response variable of the meta-model (e.g., AliveVolume_AllSpecies)
 * fitModel: The formulation of the meta-model (e.g., ChapmanRichards)
-* stratumGroup: A subdivision of the geodomain that refers to a group of strata with similar vegetation dynamics (e.g., STR_MJ11_1 refers to all the stands with ecotype MJ11 in bioclimatic domain 1).
+* stratumGroup: A subdivision of the geodomain that refers to a group of strata with similar vegetation dynamics (e.g., STR_MJ11_1 refers to all the stands with ecotype MJ11 in bioclimatic domain 1)
+* leadingSpecies: The leading species of the stands if any.
 
 Combinations of attributes can be extracted through the SGGetMetaModelFieldCombinations function:
 
@@ -74,6 +80,13 @@ result <- SGGetMetaModelFieldCombinations(c("geoDomain", "growthModel"))
 The result data.frame instance contains three columns, the first two containing the combinations of geoDomain 
 and growthModel values. The last column provides the count of meta models for each combination. 
 It is possible to include more fields in the vector argument of the function.
+
+To get all the possible values in a particular field, you can use the SGGetMetaModelFieldCombinations function with a single field name:
+
+~~~R
+possibleValues<- SGGetMetaModelFieldCombinations("geoDomain")
+~~~
+
 
 ## Selecting Meta-Models
 
@@ -90,6 +103,14 @@ We can further refine the query by selecting the models that are located in the 
 ~~~R
 listMetaModels <- SGSelectMetaModels(stratumGroup = "MS22", outputType = "AliveVolume", geoDomain = c("6OUEST", "6EST"))
 ~~~
+
+The SGBestFit function is another option for selecting meta-models. Depending on the context as defined through the function arguments, the Web API tries to find the meta-models that best fit. For instance, the following code sample:
+
+~~~R
+bestMetaModels <- SGFindBest("QC", "4EST", "Volume", "FE22")
+~~~
+
+returns a data.frame object with the meta-models that best fit the arguments of the function. The arguments can also be vectors of the same length. The algorithm behind the best fit selection is dependent on the georegion. 
 
 ## Meta-Model Unique ID 
 
