@@ -172,4 +172,4 @@ Fortin, M. and J.-F. Lavoie. 2022. Reconciling individual-based forest growth mo
 
 | Model | Approach | Level | Scope | Main references|
 | ------|----------|-------|-------|----------------|
-| Artemis2009 | Empirical - stochastic | Tree | Quebec's commercial forest | [Fortin and Langevin 2009](https://mffp.gouv.qc.ca/nos-publications/artemis-2009-modele-croissance-forets-quebec/); [Fortin and Langevin 2012](https://doi.org/10.1007/s13595-011-0112-0) |
+| Artemis2009 | Empirical, stochastic | Tree | Quebec's commercial forest | [Fortin and Langevin 2009](https://mffp.gouv.qc.ca/nos-publications/artemis-2009-modele-croissance-forets-quebec/); [Fortin and Langevin 2012](https://doi.org/10.1007/s13595-011-0112-0) |
