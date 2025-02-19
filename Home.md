@@ -2,8 +2,8 @@
 
 The CFSStandGrowth4R package gives access to the CFSStandGrowth Web API, which
 is a repository of meta-models. Meta-models are simpler models fitted to the
-predictions of more complex tree- or stand-level models. These meta-models apply 
-at the landscape level. In other words, they represent the average trend of stands
+predictions of more complex tree- or stand-level models (see [Annex A](https://github.com/CWFC-CCFB/CFSStandGrowth4R/wiki#annex-a-complex-models)).
+These meta-models apply at the landscape level. In other words, they represent the average trend of stands
 growing in the same conditions. The method for fitting these meta-models
 is described in [Fortin et al. (2022)](https://doi.org/10.1139/cjfr-2022-0002).
 
