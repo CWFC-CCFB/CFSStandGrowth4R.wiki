@@ -12,7 +12,7 @@ In addition to the hierarchical classification, the meta-models were fitted to e
 
 The geodomain variable in the repository corresponds to bioclimatic subdomain. The different bioclimatic subdomain of Quebec are shown in Figure 1. Their names (see Table 1) are based on the typical late successional vegetation on mesic sites. 
 
-<img src="https://github.com/user-attachments/assets/6b311b19-efca-4187-aaaa-5fd72408ce2f" width="600"><p>
+<img src="https://github.com/user-attachments/assets/a406145e-5223-474f-99f3-6198571333d0" width="600"><p>
 <em> Figure 1. Bioclimatic subdomains in the province of Quebec </em>
 
 <em> Table 1. Codes and names of Quebec's bioclimatic subdomains </em>
