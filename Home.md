@@ -119,6 +119,12 @@ bestMetaModels <- SGFindBest("QC", "4EST", "Volume", "FE22")
 
 returns a data.frame object with the meta-models that best fit the arguments of the function. The arguments can also be vectors of the same length. The algorithm behind the best fit selection depends on the georegion. An example can be found on the [Quebec web page](https://github.com/CWFC-CCFB/CFSStandGrowth4R/wiki/Quebec#best-fit-strategy).
 
+### Does my Meta-Model Accounts for All the Biomass (or Volume) of the Stand?
+
+If the outputType field does not contain "AllSpecies", the answer is NO. Two approaches exists: 
+1. Select a meta-model whose outputType field contains "AllSpecies" 
+2. Use as many meta-models as necessary to encompass all the species. For instance, you could use two meta-models whose outputType fields would contain "Broadleaved" and "Coniferous", respectively. Then, the sum of the predictions of these two meta-models would account for the total of the stand. **IMPORTANT: the sum of these predictions will not give the same result as in Approach 1. This is normal, because the sum is not statistically constrained.**  
+
 ## Meta-Model Unique ID 
 
 Each meta-model is attributed a unique id (mmid) which is a character string containing the following information (see the [Query Fields](https://github.com/CWFC-CCFB/CFSStandGrowth4R/wiki#query-fields) section for further details):
