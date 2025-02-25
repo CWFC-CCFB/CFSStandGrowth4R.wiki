@@ -121,7 +121,7 @@ returns a data.frame object with the meta-models that best fit the arguments of 
 
 ### Does my Meta-Model Accounts for All the Biomass (or Volume) of the Stand?
 
-If the outputType field does not contain "AllSpecies", the answer is NO. Two approaches exists: 
+If the outputType field does not contain "AllSpecies", the answer is NO. There are two valid approaches to make sure you consider all the biomass (or volume) in your predictions: 
 1. Select a meta-model whose outputType field contains "AllSpecies" 
 2. Use as many meta-models as necessary to encompass all the species. For instance, you could use two meta-models whose outputType fields would contain "Broadleaved" and "Coniferous", respectively. Then, the sum of the predictions of these two meta-models would account for the total of the stand. **IMPORTANT: the sum of these predictions will not give the same result as in Approach 1. This is normal, because the sum is not statistically constrained.**  
 
