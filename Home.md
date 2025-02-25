@@ -87,6 +87,13 @@ To get all the possible values in a particular field, you can use the SGGetMetaM
 possibleValues<- SGGetMetaModelFieldCombinations("geoDomain")
 ~~~
 
+### Difference between ecotype and leading species
+
+The ecoType field refers to vegetation dynamics, whereas the leadingSpecies field is current dominating species. For instance, the vegetation dynamics could lead to a late successional stage of balsam fir and white birch, while the leading species is trembling aspen because the stand is still in the early stage after the latest stand-replacing disturbance.
+
+### Difference between outputType and leadingSpecies
+
+The outputType field refers to an output variable for a particular species or a species group. For instance, AliveVolume_Broadleaved means the volume of alive broadleaved trees. The leadingSpecies field indicates the current dominating species. Consequently, a meta-model with AliveVolume_Broadleaved as outputType and black spruce as leadingSpecies provides the volume of all alive broadleaved trees in black spruce-dominated stands of a particular ecotype. 
 
 ## Selecting Meta-Models
 
@@ -148,7 +155,7 @@ produces this graph:
 
 <img src="https://github.com/user-attachments/assets/e8e6651f-e1cd-44c6-87c9-cbe59e9ac6e0" width="600">
 
-where the dashed lines and the light gray shaded areas represent the simulations of the complex model and their prediction intervals, respectively, and the solid line and the dark gray shaded area represent the meta-model predictions and their confidence intervals.
+where the dashed lines and the light gray shaded areas represent the simulations of the complex model and their prediction intervals, respectively, and the solid line and the dark gray shaded area represent the meta-model predictions and their confidence intervals. Given the number of meta-models, we cannot ensure all of them have a good fit. **Therefore, we strongly recommended that users check the goodness of fit through the SGGOFGraph function before using any meta-model.**
 
 ## Getting Predictions from a Meta-Model
 
