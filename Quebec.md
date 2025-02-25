@@ -29,6 +29,8 @@ The geodomain variable in the repository corresponds to bioclimatic subdomain. T
 | 5OUEST | Western Balsam Fir - White Birch |
 | 6EST | Eastern Black Spruce - Moss |
 | 6OUEST | Western Black Spruce - Moss |
+| 7EST | Eastern Black Spruce - Lichens |
+| 7OUEST | Western Black Spruce - Lichens |
 
 The bioclimatic subdomains are contained in a GeoDataBase freely available on the [donneesquebec](https://www.donneesquebec.ca/recherche/dataset/systeme-hierarchique-de-classification-ecologique-du-territoire/resource/b336d842-9f1d-4d0e-88c1-d771d8ade785) portal. The GeoDataBase comes as a compressed file
 . Once downloaded and extracted, the layer of bioclimatic subdomains is contained in the N4_SDOM_BIO table.
@@ -95,9 +97,11 @@ Quebec's commercial forest is wall-to-wall photo-interpreted and the ecotype is 
 
 The SGBestFit method implements the following algorithm:
 
-1. If there is no match within a particular subdomain, then the algorithm checks if a meta-model is available at the domain level.
-2. If there is no match at the domain level, then the algorithm checks if there is a meta-model available in the nearest subdomains of adjacent domains. For instance, if the georegion is 3EST, the algorithm checks for matching meta-models in 2EST and 4EST.
-3. If no match is found, then the algorithm checks if there is a meta-model available in the other subdomains of adjacent domains. For instance, if the georegion is 3EST, the algorithm checks for matching meta-models in 2OUEST and 4OUEST.
-4. If no match is found, then the algorithm checks if there is a meta-model available at the vegetation zone level.
 
-If no match is found, the function returns an empty dataset.
+
+* If the algorithm does not find any meta-models matching the context within a particular bioclimatic subdomain, then it searches for a meta-model in the bioclimatic domain. For instance, if the query targets bioclimatic subdomain 3EST, the algorithm search for a meta-model in bioclimatic domain 3.
+   * If the search is unsuccessful, then the algorithm searches for meta-models in the nearest subdomains of adjacent bioclimatic domains. For instance, if the query targets bioclimatic subdomain 3EST, the algorithm search for meta-models in bioclimatic subdomains 2EST and 4EST.
+      * If the search is unsuccessful, then the algorithm searches for meta-models in the adjacent bioclimatic domains. For instance, the query targets bioclimatic subdomain 3EST, the algorithm searches for meta-models in bioclimatic domains 2 and 4.
+          * If the search is unsuccessful, then the algorithm searches for meta-models in the vegetation zone.
+
+If the search is unsuccessful, the function returns an empty dataset.
