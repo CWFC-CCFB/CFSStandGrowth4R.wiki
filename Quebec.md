@@ -93,6 +93,35 @@ Combining the two yields a four-character code such as MS22, which means balsam 
 
 Quebec's commercial forest is wall-to-wall photo-interpreted and the ecotype is one of the attributes evaluated by photo-interpreter. The ecotype is available in Quebec's ecomap which can be downloaded from the [donneesquebec]( https://www.donneesquebec.ca/recherche/dataset/carte-ecoforestiere-avec-perturbations/resource/f7971e71-def1-4269-9536-d73517829d14) portal. For forested polygons, the ecotype can be found in the TYPE_ECO field of the attribute table.
 
+## Leading species
+
+In Quebec, the leading species follows the photointerpretation [protocol](https://mffp.gouv.qc.ca/documents/forets/inventaire/norme-stratification.pdf) and are represented by two-character codes (Table 4). **A meta-model with leading species set to "None" means that the meta-model was fitted without any consideration for the leading species.** Such a meta-model can be considered as the average trend for a particular context.
+ 
+<em> Table 4. Codes for leading species in the fourth campaign of the provincial forest inventory </em>
+| Code | Leading species |
+| -----|-----------------------|
+| BJ | Yellow birch 
+| BP | White birch 
+| EB | White spruce
+| EN | Black spruce
+| EO | Red maple
+| EP | Red spruce and black spruce
+| ER | Red maple and sugar maple 
+| ES | Sugar maple
+| FI | Shade-intolerant hardwood
+| FT | Shade-tolerant hardwood
+| ML | Larch
+| PB | White pine
+| PE | Poplar
+| PG | Jack pine
+| PR | Red pine
+| PT | Trembling aspen
+| RZ | Coniferous plantation
+| SB | Balsam fir  
+| TO | Eastern white cedar
+
+
+
 # Best Fit Strategy
 
 The SGBestFit method implements the following algorithm:
