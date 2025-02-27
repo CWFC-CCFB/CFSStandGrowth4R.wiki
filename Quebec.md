@@ -124,7 +124,7 @@ In Quebec, the leading species follows the photointerpretation [protocol](https:
 
 # Best Fit Strategy
 
-The SGBestFit method implements the following algorithm:
+The SGFindBest method implements the following algorithm:
 
 
 
@@ -133,4 +133,4 @@ The SGBestFit method implements the following algorithm:
       * If the search is unsuccessful, then the algorithm searches for meta-models in the adjacent bioclimatic domains. For instance, the query targets bioclimatic subdomain 3EST, the algorithm searches for meta-models in bioclimatic domains 2 and 4.
           * If the search is unsuccessful, then the algorithm searches for meta-models in the vegetation zone.
 
-If the search is unsuccessful, the function returns an empty dataset.
+If the search is unsuccessful and the leading species was set to something else than "None" (i.e., no specified leading species), the function reruns the algorithm with the leading species set to "None". For instance, a call to the SGFindBest function with the arguments ecoType = "FE22" (Sugar maple - basswood ecotype) and leadingSpecies = "EN" (black spruce) is unlikely to find any meta-models after going through the four steps of the algorithm. This is simply because this combination of ecotype and leading species does not occur in nature. The algorithm is then rerun with leadingSpecies = "None". If the function does not find any matches, it returns a data.frame with missing values (NA). 
