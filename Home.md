@@ -2,7 +2,7 @@
 
 The CFSStandGrowth4R package gives access to the CFSStandGrowth Web API, which
 is a repository of meta-models. Meta-models are simpler models fitted to the
-predictions of more complex tree- or stand-level models (see [Annex A](https://github.com/CWFC-CCFB/CFSStandGrowth4R/wiki#annex-a-complex-models)).
+predictions of more complex tree- or stand-level models (see [Annex A](https://github.com/CWFC-CCFB/CFSStandGrowth4R/wiki#annex-a-original-models)).
 These meta-models apply at the landscape level. In other words, they represent the average trend of stands
 growing in the same conditions. The method for fitting these meta-models
 is described in [Fortin et al. (2022)](https://doi.org/10.1139/cjfr-2022-0002).
@@ -181,7 +181,7 @@ produces a data.frame object with the predictions from age 1 to age 150. The dat
 
 Fortin, M. and J.-F. Lavoie. 2022. Reconciling individual-based forest growth models with landscape-level studies through a meta-modelling approach. Canadian Journal of Forest Research 52: 1140-1153. DOI: [10.1139/cjfr-2022-0002](https://doi.org/10.1139/cjfr-2022-0002).
 
-# Annex A: Complex Models 
+# Annex A: Original Models 
 
 | Model | Approach | Level | Scope | Main references|
 | ------|----------|-------|-------|----------------|
