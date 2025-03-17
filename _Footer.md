@@ -1,0 +1,1 @@
+(c) His Majesty the King in right of Canada 2025. This wiki is openly licensed via [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).  
