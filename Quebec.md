@@ -97,9 +97,9 @@ Quebec's commercial forest is wall-to-wall photo-interpreted and the ecotype is 
 
 In Quebec, the leading species follows the photointerpretation [protocol](https://mffp.gouv.qc.ca/documents/forets/inventaire/norme-stratification.pdf) and are represented by two-character codes (Table 4). **A meta-model with leading species set to "None" means that the meta-model was fitted without any consideration for the leading species.** Such a meta-model can be considered as the average trend for a particular context. It is also possible to use generic codes as shown in Table 4. Those are more explicit and the findBest function will accept either the ecomap code or the generic code.
  
-<em> Table 4. Codes for leading species in the fourth campaign of the provincial forest inventory </em>
+<em> Table 4. Ecomap and generic codes for leading species in the fourth campaign of the provincial forest inventory </em>
 | Ecomap Code | Generic Code | Leading species |
-| -----|-----------------------|
+| -----|-----------------------|-------|
 | BJ | BirchYellow | Yellow birch 
 | BP | BirchWhite | White birch 
 | EB | SpruceWhite | White spruce
