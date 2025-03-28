@@ -95,30 +95,30 @@ Quebec's commercial forest is wall-to-wall photo-interpreted and the ecotype is 
 
 ## Leading species
 
-In Quebec, the leading species follows the photointerpretation [protocol](https://mffp.gouv.qc.ca/documents/forets/inventaire/norme-stratification.pdf) and are represented by two-character codes (Table 4). **A meta-model with leading species set to "None" means that the meta-model was fitted without any consideration for the leading species.** Such a meta-model can be considered as the average trend for a particular context.
+In Quebec, the leading species follows the photointerpretation [protocol](https://mffp.gouv.qc.ca/documents/forets/inventaire/norme-stratification.pdf) and are represented by two-character codes (Table 4). **A meta-model with leading species set to "None" means that the meta-model was fitted without any consideration for the leading species.** Such a meta-model can be considered as the average trend for a particular context. It is also possible to use generic codes as shown in Table 4. Those are more explicit and the findBest function will accept either the ecomap code or the generic code.
  
 <em> Table 4. Codes for leading species in the fourth campaign of the provincial forest inventory </em>
-| Code | Leading species |
+| Ecomap Code | Generic Code | Leading species |
 | -----|-----------------------|
-| BJ | Yellow birch 
-| BP | White birch 
-| EB | White spruce
-| EN | Black spruce
-| EO | Red maple
-| EP | Red spruce and black spruce
-| ER | Red maple and sugar maple 
-| ES | Sugar maple
-| FI | Shade-intolerant hardwood
-| FT | Shade-tolerant hardwood
-| ML | Larch
-| PB | White pine
-| PE | Poplar
-| PG | Jack pine
-| PR | Red pine
-| PT | Trembling aspen
-| RZ | Coniferous plantation
-| SB | Balsam fir  
-| TO | Eastern white cedar
+| BJ | BirchYellow | Yellow birch 
+| BP | BirchWhite | White birch 
+| EB | SpruceWhite | White spruce
+| EN | SpruceBlack | Black spruce
+| EO | MapleRed | Red maple
+| EP | Spruces | Red spruce and black spruce
+| ER | Maples | Red maple and sugar maple 
+| ES | MapleSugar | Sugar maple
+| FI | HardwoodIntolerant | Shade-intolerant hardwood
+| FT | HardwoodTolerant | Shade-tolerant hardwood
+| ML | Larch | Larch
+| PB | PineWhite | White pine
+| PE | Poplar | Poplar
+| PG | PineJack | Jack pine
+| PR | PineRed | Red pine
+| PT | AspenTrembling | Trembling aspen
+| RZ | ConiferousPlantation | Coniferous plantation
+| SB | FirBalsam | Balsam fir  
+| TO | CedarWhite | Eastern white cedar
 
 
 
