@@ -177,6 +177,11 @@ produces a data.frame object with the predictions from age 1 to age 150. The dat
 * Pred: The meta-model prediction. In this case, it is the merchantable volume per hectare (m3/ha).
 * Variance: The variance of the mean predicted values. This variance is used to produce the confidence interval as shown in the [Meta-Model Goodness of Fit](https://github.com/CWFC-CCFB/CFSStandGrowth4R/wiki#meta-model-goodness-of-fit) section.
 
+
+## Known issues 
+
+1. The client sends http requests to CFSStandGrowth Web API. These requests are not encrypted, so that they can be visible to a third party. If the network policy of your organization does not allow for http requests (the NRCAN network is a good example), the client will not work. We are currently working on the implementation of secured (https) requests.
+
 # Reference
 
 Fortin, M. and J.-F. Lavoie. 2022. Reconciling individual-based forest growth models with landscape-level studies through a meta-modelling approach. Canadian Journal of Forest Research 52: 1140-1153. DOI: [10.1139/cjfr-2022-0002](https://doi.org/10.1139/cjfr-2022-0002).
