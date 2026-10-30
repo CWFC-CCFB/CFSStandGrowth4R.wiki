@@ -23,8 +23,7 @@ remotes::install_github("CWFC-CCFB/CFSStandGrowth4R")
 # Coverage
 
 At the moment, the CFSStandGrowth repository contains meta-models only for the province of Québec. Meta-models for
-the maritime provinces will be integrated in 2025. Most of these meta-models were fitted using the Artemis model (version 2009), 
-which is a tree-level model.  
+the maritime provinces will be integrated later. These meta-models were fitted using the tree-level model Artemis (versions 2009 and 2014) or the stand-level model Natura (version 2014).  
 
 # How to Use it
 
@@ -91,10 +90,6 @@ possibleValues<- SGGetMetaModelFieldCombinations("geoDomain")
 
 The ecoType field refers to vegetation dynamics, whereas the leadingSpecies field is current dominating species. For instance, the vegetation dynamics could lead to a late successional stage of balsam fir and white birch, while the leading species is trembling aspen because the stand is still in the early stage after the latest stand-replacing disturbance.
 
-### Difference between outputType and leadingSpecies
-
-The outputType field refers to an output variable for a particular species or a species group. For instance, AliveVolume_Broadleaved means the volume of alive broadleaved trees. The leadingSpecies field indicates the current dominating species. Consequently, a meta-model with AliveVolume_Broadleaved as outputType and black spruce as leadingSpecies provides the volume of all alive broadleaved trees in black spruce-dominated stands of a particular ecotype. 
-
 ## Selecting Meta-Models
 
 The meta-models can be selected through the SGSelectMetaModels function. The arguments of the function are the aforementioned fields. Their values can be specified as simple values or vectors. For instance, the code below provides the list of meta-models for ecological type MS22 (balsam fir-white birch on mesic sites) with the volume of living trees as response variable.
@@ -121,9 +116,7 @@ returns a data.frame object with the meta-models that best fit the arguments of 
 
 ### Does my Meta-Model Accounts for All the Biomass (or Volume) of the Stand?
 
-If the outputType field does not contain "AllSpecies", the answer is NO. There are two valid approaches to make sure you consider all the biomass (or volume) in your predictions: 
-1. Select a meta-model whose outputType field contains "AllSpecies" 
-2. Use as many meta-models as necessary to encompass all the species. For instance, you could use two meta-models whose outputType fields would contain "Broadleaved" and "Coniferous", respectively. Then, the sum of the predictions of these two meta-models would account for the total of the stand. **IMPORTANT: the sum of these predictions will not give the same result as in Approach 1. This is normal, because the sum is not statistically constrained.**  
+The Artemis and Natura models are meant to predict the development of merchantable stems, i.e. those with DBH greater than or equal to 9.1 cm. The meta-models fitted to the predictions of these models have the same limitation. As a result, sapling biomass and volume are not taken into accounting in the meta-model predictions. 
 
 ## Meta-Model Unique ID 
 
